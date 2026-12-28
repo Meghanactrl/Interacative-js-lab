@@ -2,8 +2,124 @@
 
 const canteenName = "RGUKT Campus Canteen";
 const gstRate = 0.05;
-
 let cart = [];
+
+
+/* LIBRARY 1: TYPED.JS */
+
+function initializeTyped() {
+
+    if (typeof Typed !== "undefined") {
+
+        new Typed("#typed-text", {
+            strings: [
+                "Order Your Favourite Food!",
+                "Fresh Food, Happy Campus!",
+                "Delicious Meals at RGUKT!"
+            ],
+            typeSpeed: 50,
+            backSpeed: 25,
+            backDelay: 1300,
+            loop: true,
+            smartBackspace: true
+        });
+
+    } else {
+        document.getElementById("typed-text").textContent =
+            "Order Your Favourite Food!";
+    }
+}
+
+
+/* LIBRARY 2: PARTICLES.JS */
+
+function initializeParticles() {
+
+    if (typeof particlesJS !== "undefined") {
+
+        particlesJS("particles-js", {
+
+            particles: {
+                number: {
+                    value: 55,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+
+                color: {
+                    value: "#ffffff"
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.55,
+                    random: true
+                },
+
+                size: {
+                    value: 3,
+                    random: true
+                },
+
+                line_linked: {
+                    enable: true,
+                    distance: 140,
+                    color: "#8bd5e8",
+                    opacity: 0.35,
+                    width: 1
+                },
+
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: false,
+                    straight: false,
+                    out_mode: "out"
+                }
+            },
+
+            interactivity: {
+                detect_on: "canvas",
+
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+
+                    resize: true
+                },
+
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 0.8
+                        }
+                    },
+
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+
+            retina_detect: true
+
+        });
+    }
+}
 
 
 /* MODULE 1: VARIABLES AND SCOPE */
@@ -26,6 +142,7 @@ function exploreScope() {
     }
 
     function cartDetails() {
+
         let amount = 500;
 
         function displayAmount() {
@@ -50,11 +167,12 @@ function exploreScope() {
 
 /* MODULE 2: JAVASCRIPT FUNCTIONS */
 
-// Function Declaration
-
 function calculateTotal(price, quantity) {
     return price * quantity;
 }
+
+
+/* Function Declaration */
 
 function functionDeclaration() {
 
@@ -65,7 +183,7 @@ function functionDeclaration() {
 }
 
 
-// Function Expression
+/* Function Expression */
 
 const calculateGST = function(amount) {
     return amount * 0.05;
@@ -80,7 +198,7 @@ function functionExpression() {
 }
 
 
-// Arrow Function
+/* Arrow Function */
 
 const calculateDiscount = (amount) => amount * 0.10;
 
@@ -93,7 +211,7 @@ function arrowFunction() {
 }
 
 
-// Anonymous Function
+/* Anonymous Function */
 
 function anonymousFunction() {
 
@@ -104,7 +222,7 @@ function anonymousFunction() {
 }
 
 
-// IIFE
+/* IIFE Function */
 
 function iifeFunction() {
 
@@ -119,7 +237,8 @@ function iifeFunction() {
 
 /* MODULE 3: JAVASCRIPT EVENTS */
 
-// Mouse Events
+
+/* Mouse Events */
 
 const mouseBtn = document.getElementById("mouseBtn");
 
@@ -127,6 +246,7 @@ mouseBtn.addEventListener("click", function() {
 
     document.getElementById("mouseResult").innerHTML =
         "Mouse Click Event Triggered!";
+
 });
 
 mouseBtn.addEventListener("mouseover", function() {
@@ -141,20 +261,22 @@ mouseBtn.addEventListener("dblclick", function() {
 
     document.getElementById("mouseResult").innerHTML =
         "Double Click Event Triggered!";
+
 });
 
 
-// Keyboard Events
+/* Keyboard Event */
 
 document.getElementById("searchInput")
 .addEventListener("keyup", function(event) {
 
     document.getElementById("keyboardResult").innerHTML =
         "You Pressed: " + event.key;
+
 });
 
 
-// Form Events
+/* Focus and Blur Events */
 
 const studentInput = document.getElementById("studentName");
 
@@ -166,6 +288,9 @@ studentInput.addEventListener("blur", function() {
     studentInput.style.background = "white";
 });
 
+
+/* Form Submit Event */
+
 document.getElementById("testForm")
 .addEventListener("submit", function(event) {
 
@@ -173,28 +298,31 @@ document.getElementById("testForm")
 
     document.getElementById("formResult").innerHTML =
         "Welcome " + studentInput.value;
+
 });
 
 
 /* MODULE 4: EVENT HANDLING */
 
-// Inline Event
+
+/* Inline Event */
 
 function inlineEvent() {
     alert("Inline Event Executed!");
 }
 
 
-// DOM Event Property
+/* DOM Event Property */
 
 document.getElementById("domBtn").onclick = function() {
 
     document.getElementById("triggerResult").innerHTML =
         "DOM Event Property Executed!";
+
 };
 
 
-// addEventListener
+/* Event Listener */
 
 const cartBtn = document.getElementById("cartBtn");
 
@@ -202,12 +330,13 @@ function sampleCartEvent() {
 
     document.getElementById("triggerResult").innerHTML =
         "Sample Item Added Successfully!";
+
 }
 
 cartBtn.addEventListener("click", sampleCartEvent);
 
 
-// removeEventListener
+/* Remove Event Listener */
 
 function removeEvent() {
 
@@ -215,17 +344,18 @@ function removeEvent() {
 
     document.getElementById("triggerResult").innerHTML =
         "Event Listener Removed!";
+
 }
 
 
-// click() Method
+/* Automatic Event */
 
 function autoAdd() {
     cartBtn.click();
 }
 
 
-// Custom Event
+/* Custom Event */
 
 const cartElement = document.getElementById("cartItems");
 
@@ -233,35 +363,41 @@ cartElement.addEventListener("itemAdded", function() {
 
     document.getElementById("triggerResult").innerHTML =
         "Custom Cart Update Event Triggered!";
+
 });
+
 
 function generateCustomEvent() {
 
     const event = new Event("itemAdded");
 
     cartElement.dispatchEvent(event);
+
 }
 
 
-// Order Custom Event
+/* Custom Order Event */
 
 document.addEventListener("orderPlaced", function(event) {
 
     console.log("Order ID:", event.detail.orderId);
+
     console.log("Status:", event.detail.status);
+
 });
 
 
 /* MODULE 5: POPUP BOXES */
 
-// Alert Box
+
+/* Alert Box */
 
 function showAlert() {
     alert("Welcome to RGUKT Campus Canteen!");
 }
 
 
-// Confirm Box
+/* Confirm Box */
 
 function confirmOrder() {
 
@@ -272,17 +408,17 @@ function confirmOrder() {
     } else {
         alert("Order Cancelled!");
     }
+
 }
 
 
-// Prompt Box
+/* Prompt Box */
 
 function getCustomerName() {
 
     let customerName = prompt("Enter your name:");
 
-    if (customerName !== null &&
-        customerName.trim() !== "") {
+    if (customerName !== null && customerName.trim() !== "") {
 
         document.getElementById("popupResult").innerHTML =
             "Welcome, " + customerName + "!";
@@ -291,36 +427,112 @@ function getCustomerName() {
 
         document.getElementById("popupResult").innerHTML =
             "Name was not entered.";
+
     }
+
 }
 
 
 /* MODULE 6: FOOD MENU AND SHOPPING CART */
 
-// Food Menu - 10 Items
+
+/* Food Details with Images */
 
 const foods = [
 
-    { name: "Chicken Fried Rice", price: 60 },
-    { name: "Chicken Noodles", price: 60 },
-    { name: "Fry Biryani", price: 120 },
-    { name: "Ramboo Biryani", price: 150 },
-    { name: "Egg Rice", price: 50 },
-    { name: "Veg Fried Rice", price: 40 },
-    { name: "Veg Noodles", price: 40 },
-    { name: "Masala Dosa", price: 30 },
-    { name: "Chicken Dosa", price: 50 },
-    { name: "Bread Omlette", price: 50 }
+    {
+        name: "Chicken Fried Rice",
+        price: 60,
+        image: "images/chicken fried rice.webp"
+    },
+
+    {
+        name: "Chicken Noodles",
+        price: 60,
+        image: "images/Sticky-Garlic-Chicken-Noodles.jpg"
+    },
+
+    {
+        name: "Fry Biryani",
+        price: 120,
+        image: "images/boneless-chicken-fry-biryani-recipe.jpg"
+    },
+
+    {
+        name: "Ramboo Biryani",
+        price: 150,
+        image: "images/Ramboo biryani.webp"
+    },
+
+    {
+        name: "Egg Rice",
+        price: 50,
+        image: "images/Egg-Fried-Rice.jpeg"
+    },
+
+    {
+        name: "Veg Fried Rice",
+        price: 40,
+        image: "images/veg-fried-rice-recipe.jpg"
+    },
+
+    {
+        name: "Veg Noodles",
+        price: 40,
+        image: "images/vegetable-noodles.jpg"
+    },
+
+    {
+        name: "Masala Dosa",
+        price: 30,
+        image: "images/Masala dosa.jpg"
+    },
+
+    {
+        name: "Chicken Dosa",
+        price: 50,
+        image: "images/chicken dosa.jpg"
+    },
+
+    {
+        name: "Bread Omlette",
+        price: 50,
+        image: "images/bread omelette.jpg"
+    }
 
 ];
 
 
-// Display Food Menu
+/* LIBRARY 3: VANILLA TILT.JS */
+
+function applyTiltEffect() {
+
+    if (typeof VanillaTilt !== "undefined") {
+
+        const cards = document.querySelectorAll(".food-card");
+
+        VanillaTilt.init(cards, {
+
+            max: 12,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.25,
+            scale: 1.03
+
+        });
+
+    }
+
+}
+
+
+/* DISPLAY FOOD ITEMS WITH IMAGES */
 
 function displayFoods(items) {
 
-    const container =
-        document.getElementById("foodContainer");
+    const container = document.getElementById("foodContainer");
+
+    /* Remove old cards */
 
     container.innerHTML = "";
 
@@ -331,10 +543,36 @@ function displayFoods(items) {
         card.className = "food-card";
 
         card.innerHTML = `
-            <h3>${food.name}</h3>
-            <p>Price: ₹${food.price}</p>
-            <button>Add to Cart</button>
+
+            <div class="food-image-container">
+
+                <img
+                    src="${food.image}"
+                    alt="${food.name}"
+                    class="food-image"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                >
+
+            </div>
+
+            <div class="food-details">
+
+                <h3>${food.name}</h3>
+
+                <p class="food-price">
+                    Price: ₹${food.price}
+                </p>
+
+                <button type="button">
+                    Add to Cart
+                </button>
+
+            </div>
+
         `;
+
+        /* Add to Cart Button */
 
         card.querySelector("button")
         .addEventListener("click", function() {
@@ -344,16 +582,23 @@ function displayFoods(items) {
         });
 
         container.appendChild(card);
+
     });
+
+    /* Apply 3D Effect */
+
+    applyTiltEffect();
+
 }
 
 
-// Add to Cart
+/* ADD FOOD TO CART */
 
 function addToCart(food) {
 
-    let existingItem =
-        cart.find(item => item.name === food.name);
+    let existingItem = cart.find(function(item) {
+        return item.name === food.name;
+    });
 
     if (existingItem) {
 
@@ -362,98 +607,133 @@ function addToCart(food) {
     } else {
 
         cart.push({
+
             name: food.name,
             price: food.price,
             quantity: 1
+
         });
+
     }
 
     displayCart();
 
     document.getElementById("cartItems")
     .dispatchEvent(new Event("itemAdded"));
+
 }
 
 
-// Display Shopping Cart
+/* DISPLAY CART ITEMS */
 
 function displayCart() {
 
-    const container =
-        document.getElementById("cartItems");
+    const container = document.getElementById("cartItems");
 
     container.innerHTML = "";
 
     cart.forEach(function(item, index) {
 
-        let subtotal = item.price * item.quantity;
+        let itemSubtotal = item.price * item.quantity;
 
         const div = document.createElement("div");
 
         div.className = "cart-item";
 
         div.innerHTML = `
+
             <div>
+
                 <strong>${item.name}</strong><br>
+
                 Price: ₹${item.price}<br>
+
                 Quantity: ${item.quantity}<br>
-                Subtotal: ₹${subtotal}
+
+                Subtotal: ₹${itemSubtotal}
+
             </div>
 
             <div>
-                <button class="decrease">-</button>
-                <button class="increase">+</button>
-                <button class="remove">Remove</button>
+
+                <button class="decrease" type="button">-</button>
+
+                <button class="increase" type="button">+</button>
+
+                <button class="remove" type="button">Remove</button>
+
             </div>
+
         `;
+
+
+        /* Decrease Quantity */
 
         div.querySelector(".decrease")
         .addEventListener("click", function() {
+
             changeQuantity(index, -1);
+
         });
+
+
+        /* Increase Quantity */
 
         div.querySelector(".increase")
         .addEventListener("click", function() {
+
             changeQuantity(index, 1);
+
         });
+
+
+        /* Remove Item */
 
         div.querySelector(".remove")
         .addEventListener("click", function() {
+
             removeItem(index);
+
         });
 
         container.appendChild(div);
+
     });
 
     calculateBill();
+
 }
 
 
-// Change Quantity
+/* CHANGE QUANTITY */
 
 function changeQuantity(index, amount) {
 
     cart[index].quantity += amount;
 
     if (cart[index].quantity <= 0) {
+
         cart.splice(index, 1);
+
     }
 
     displayCart();
+
 }
 
 
-// Remove Item
+/* REMOVE CART ITEM */
 
 function removeItem(index) {
 
     cart.splice(index, 1);
 
     displayCart();
+
 }
 
 
-// Calculate Bill
+/* CALCULATE BILL */
 
 function calculateBill() {
 
@@ -482,10 +762,11 @@ function calculateBill() {
 
     document.getElementById("total").innerText =
         finalTotal.toFixed(2);
+
 }
 
 
-// Place Order
+/* PLACE ORDER */
 
 function placeOrder() {
 
@@ -494,55 +775,63 @@ function placeOrder() {
         alert("Your cart is empty!");
 
         return;
+
     }
 
-    let confirmResult =
-        confirm("Do you want to place this order?");
+    let confirmResult = confirm("Do you want to place this order?");
 
     if (confirmResult) {
 
         let customerName = prompt("Enter your name:");
 
-        if (customerName === null ||
-            customerName.trim() === "") {
+        if (customerName === null || customerName.trim() === "") {
 
             alert("Please enter your name. Order not placed.");
 
             return;
+
         }
 
         const orderEvent = new CustomEvent("orderPlaced", {
 
             detail: {
+
                 orderId: Date.now(),
+
                 status: "Success"
+
             }
 
         });
 
         document.dispatchEvent(orderEvent);
 
-        alert("Thank you " + customerName +
-              "! Your order placed successfully.");
+        alert(
+            "Thank you " + customerName +
+            "! Your order placed successfully."
+        );
 
         cart = [];
 
         displayCart();
+
     }
+
 }
 
 
-// Clear Cart
+/* CLEAR CART */
 
 function clearCart() {
 
     cart = [];
 
     displayCart();
+
 }
 
 
-// Search Food Items
+/* SEARCH FOOD ITEMS */
 
 document.getElementById("foodSearch")
 .addEventListener("input", function() {
@@ -551,20 +840,24 @@ document.getElementById("foodSearch")
 
     let filteredFoods = foods.filter(function(food) {
 
-        return food.name.toLowerCase()
-        .includes(searchValue);
+        return food.name.toLowerCase().includes(searchValue);
 
     });
 
     displayFoods(filteredFoods);
+
 });
 
 
-// IIFE - Initialize Application
+/* INITIALIZE APPLICATION */
 
 (function() {
 
     console.log(canteenName + " Initialized");
+
+    initializeTyped();
+
+    initializeParticles();
 
     displayFoods(foods);
 
