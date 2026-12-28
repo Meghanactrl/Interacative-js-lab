@@ -1,3 +1,22 @@
+/* =====================================
+   RGUKT CAMPUS CANTEEN
+   BUTTER YELLOW + IVORY THEME
+===================================== */
+
+/* GLOBAL COLOURS */
+
+:root {
+    --primary: #294523;
+    --secondary: #F6C945;
+    --background: #FFF9E8;
+    --card-bg: #FFFDF5;
+    --light-bg: #FFF1C2;
+    --text: #35432E;
+    --accent: #557747;
+    --border: #F0DFAE;
+    --hover: #DDAE25;
+}
+
 /* GLOBAL STYLING */
 
 * {
@@ -8,15 +27,15 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #333;
+    background: var(--background);
+    color: var(--text);
     line-height: 1.6;
 }
 
 /* HEADER */
 
 header {
-    background: #173b57;
+    background: var(--primary);
     color: white;
     text-align: center;
     padding: 25px 10px;
@@ -36,26 +55,28 @@ nav a {
     margin: 8px;
     font-weight: bold;
     display: inline-block;
+    transition: color 0.3s;
 }
 
 nav a:hover {
-    color: #ffc107;
+    color: var(--secondary);
 }
 
 /* COMMON SECTION */
 
 section {
-    background: white;
+    background: var(--card-bg);
     margin: 25px auto;
     padding: 25px;
     width: 90%;
     max-width: 1100px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px #ddd;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(41, 69, 35, 0.10);
 }
 
 h2 {
-    color: #173b57;
+    color: var(--primary);
     margin-bottom: 15px;
 }
 
@@ -66,8 +87,8 @@ h2 {
     isolation: isolate;
     overflow: hidden;
     text-align: center;
-    background: #101d31;
-    color: white;
+    background: var(--light-bg);
+    color: var(--primary);
     padding: 65px 20px;
     min-height: 300px;
     display: flex;
@@ -94,25 +115,25 @@ h2 {
 }
 
 .hero h2 {
-    color: white;
+    color: var(--primary);
     font-size: 30px;
     margin-bottom: 12px;
 }
 
 .typed-line {
-    color: #55d6df;
+    color: var(--accent);
     font-size: 23px;
     font-weight: bold;
     min-height: 38px;
 }
 
 .hero-note {
-    color: #d5e4ef;
+    color: #53634B;
     margin-top: 12px;
 }
 
 .library-label {
-    color: #a9c4d7;
+    color: #718365;
     font-size: 12px;
     letter-spacing: 2px;
     margin-top: 22px;
@@ -124,29 +145,34 @@ h2 {
     display: inline-block;
     margin-top: 18px;
     padding: 10px 20px;
-    background: #176b87;
-    color: white;
+    background: var(--secondary);
+    color: var(--primary);
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
 }
 
 .btn:hover {
-    background: #10465b;
+    background: var(--hover);
+    transform: translateY(-2px);
 }
 
 button {
-    background: #176b87;
-    color: white;
+    background: var(--secondary);
+    color: var(--primary);
     padding: 10px 15px;
     border: none;
-    border-radius: 5px;
+    border-radius: 25px;
     margin: 8px 5px;
     cursor: pointer;
-    transition: background 0.3s;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
 }
 
 button:hover {
-    background: #10465b;
+    background: var(--hover);
+    transform: translateY(-2px);
 }
 
 /* INPUTS */
@@ -156,8 +182,14 @@ input {
     margin: 10px 5px;
     width: 90%;
     max-width: 350px;
-    border: 1px solid #aaa;
-    border-radius: 5px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+}
+
+input:focus {
+    outline: 2px solid var(--secondary);
 }
 
 /* FOOD MENU GRID */
@@ -173,8 +205,8 @@ input {
 /* FOOD CARDS */
 
 .food-card {
-    background: #fff8ed;
-    border: 1px solid #ead7bd;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     padding: 12px;
     text-align: center;
     border-radius: 15px;
@@ -184,8 +216,8 @@ input {
 }
 
 .food-card:hover {
-    background: #fff0d9;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+    background: #FFF4D4;
+    box-shadow: 0 15px 30px rgba(41, 69, 35, 0.18);
 }
 
 /* FOOD IMAGES */
@@ -219,41 +251,42 @@ input {
 }
 
 .food-details h3 {
-    color: #173b57;
+    color: var(--primary);
     margin-bottom: 8px;
 }
 
 .food-price {
-    color: #12633b;
+    color: var(--accent);
     font-weight: bold;
     margin-bottom: 8px;
 }
 
 .food-card button {
     width: 90%;
-    background: #176b87;
-    color: white;
-    border-radius: 6px;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 25px;
     padding: 11px;
     cursor: pointer;
 }
 
 .food-card button:hover {
-    background: #10465b;
+    background: var(--hover);
 }
 
 .tilt-instruction {
-    color: #526575;
+    color: #718365;
     font-size: 14px;
 }
 
 /* SHOPPING CART */
 
 .cart-item {
-    background: #eef4f7;
+    background: #FFF5D9;
     padding: 12px;
     margin: 10px 0;
-    border-radius: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -263,21 +296,22 @@ input {
 /* BILL SECTION */
 
 .bill {
-    background: #e8f2f6;
+    background: #FCEBB7;
     padding: 20px;
     margin-top: 20px;
-    border-radius: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
 }
 
 .bill h3 {
-    color: #12633b;
+    color: var(--primary);
     margin-top: 10px;
 }
 
 /* FOOTER */
 
 footer {
-    background: #173b57;
+    background: var(--primary);
     color: white;
     text-align: center;
     padding: 20px;
