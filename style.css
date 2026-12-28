@@ -1,3 +1,5 @@
+/* GLOBAL STYLING */
+
 * {
     margin: 0;
     padding: 0;
@@ -10,6 +12,8 @@ body {
     color: #333;
     line-height: 1.6;
 }
+
+/* HEADER */
 
 header {
     background: #173b57;
@@ -38,6 +42,8 @@ nav a:hover {
     color: #ffc107;
 }
 
+/* COMMON SECTION */
+
 section {
     background: white;
     margin: 25px auto;
@@ -53,24 +59,79 @@ h2 {
     margin-bottom: 15px;
 }
 
+/* HOME SECTION */
+
 .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     text-align: center;
-    background: #dcecf7;
-    padding: 55px 20px;
+    background: #101d31;
+    color: white;
+    padding: 65px 20px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#particles-js {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+#particles-js canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
 }
 
 .hero h2 {
+    color: white;
     font-size: 30px;
+    margin-bottom: 12px;
 }
+
+.typed-line {
+    color: #55d6df;
+    font-size: 23px;
+    font-weight: bold;
+    min-height: 38px;
+}
+
+.hero-note {
+    color: #d5e4ef;
+    margin-top: 12px;
+}
+
+.library-label {
+    color: #a9c4d7;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 22px;
+}
+
+/* BUTTONS */
 
 .btn {
     display: inline-block;
-    margin-top: 15px;
+    margin-top: 18px;
     padding: 10px 20px;
-    background: #173b57;
+    background: #176b87;
     color: white;
     text-decoration: none;
     border-radius: 5px;
+}
+
+.btn:hover {
+    background: #10465b;
 }
 
 button {
@@ -81,11 +142,14 @@ button {
     border-radius: 5px;
     margin: 8px 5px;
     cursor: pointer;
+    transition: background 0.3s;
 }
 
 button:hover {
     background: #10465b;
 }
+
+/* INPUTS */
 
 input {
     padding: 12px;
@@ -96,32 +160,94 @@ input {
     border-radius: 5px;
 }
 
+/* FOOD MENU GRID */
+
 .food-container {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
     margin-top: 20px;
+    perspective: 1000px;
 }
+
+/* FOOD CARDS */
 
 .food-card {
     background: #fff8ed;
     border: 1px solid #ead7bd;
-    padding: 20px;
+    padding: 12px;
     text-align: center;
-    border-radius: 10px;
-    transition: 0.3s;
+    border-radius: 15px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
 .food-card:hover {
-    transform: translateY(-5px);
     background: #fff0d9;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
 }
 
-.food-card h3 {
-    color: #173b57;
-    margin-bottom: 10px;
+/* FOOD IMAGES */
+
+.food-image-container {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 12px;
+    transform: translateZ(25px);
 }
+
+.food-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.4s;
+}
+
+.food-card:hover .food-image {
+    transform: scale(1.08);
+}
+
+/* FOOD DETAILS */
+
+.food-details {
+    padding: 15px 5px 5px;
+    transform: translateZ(15px);
+}
+
+.food-details h3 {
+    color: #173b57;
+    margin-bottom: 8px;
+}
+
+.food-price {
+    color: #12633b;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.food-card button {
+    width: 90%;
+    background: #176b87;
+    color: white;
+    border-radius: 6px;
+    padding: 11px;
+    cursor: pointer;
+}
+
+.food-card button:hover {
+    background: #10465b;
+}
+
+.tilt-instruction {
+    color: #526575;
+    font-size: 14px;
+}
+
+/* SHOPPING CART */
 
 .cart-item {
     background: #eef4f7;
@@ -133,6 +259,8 @@ input {
     align-items: center;
     flex-wrap: wrap;
 }
+
+/* BILL SECTION */
 
 .bill {
     background: #e8f2f6;
@@ -146,6 +274,8 @@ input {
     margin-top: 10px;
 }
 
+/* FOOTER */
+
 footer {
     background: #173b57;
     color: white;
@@ -154,7 +284,10 @@ footer {
     margin-top: 30px;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
+
     nav a {
         margin: 5px;
     }
@@ -166,5 +299,36 @@ footer {
 
     .cart-item {
         gap: 10px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .typed-line {
+        font-size: 19px;
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .food-image-container {
+        height: 120px;
+    }
+
+    .food-card {
+        padding: 8px;
+    }
+
+    .food-details h3 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .food-container {
+        grid-template-columns: 1fr;
     }
 }
